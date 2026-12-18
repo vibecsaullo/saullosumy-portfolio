@@ -56,12 +56,9 @@ export const SITE = {
   email: "contato@saullo.com",
   phone: "+55 11 99999-9999",
   phoneHref: "tel:+5511999999999",
-  heroImage:
-    "https://framerusercontent.com/images/6OgKiFgKAZ4mheqIKNMLEb69nM.png?width=3670&height=1979",
-  aboutImage:
-    "https://framerusercontent.com/images/eqdgLN4Xmuz8xCo2QQ4tl2zSs.png?width=687&height=618",
-  footerImage:
-    "https://framerusercontent.com/images/wMoYduUKAz8Xh6RTKnOvPGEbro.png",
+  heroImage: "/images/site/hero.png",
+  aboutImage: "/images/site/about.png",
+  footerImage: "/images/site/footer.png",
   socials: [
     { label: "LinkedIn", url: "https://linkedin.com", icon: "linkedin" as const },
     { label: "Twitter", url: "https://twitter.com", icon: "twitter" as const },
@@ -142,13 +139,13 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Para a Formula Vintage, criamos um design que homenageia a rica herança dos carros clássicos com um toque moderno. Combinando elegância atemporal e elementos contemporâneos, entregamos uma experiência envolvente para entusiastas e novos admiradores.",
     tags: ["Landing Page", "App Mobile", "Redesign"],
-    coverImage: "https://framerusercontent.com/images/EHSkKBS5f12yNXJu5VZ8VAMv4.png",
+    coverImage: "/images/projects/formula-vintage/cover.png",
     gallery: [
-      "https://framerusercontent.com/images/La32y794CcZboMk8PScVdQ2O5Rk.png",
-      "https://framerusercontent.com/images/dpH59tOrpjh2BbTx4bRKGTL4K3k.jpeg",
-      "https://framerusercontent.com/images/FnQEH6GWRIWArah0ZLeqmHEFg.jpeg",
-      "https://framerusercontent.com/images/iBbyMINjy5PJdzFxli5XyQJsh8.jpeg",
-      "https://framerusercontent.com/images/ZpMJgVUV6z3STjkTpTEcO6gb7o.jpeg",
+      "/images/projects/formula-vintage/gallery-1.png",
+      "/images/projects/formula-vintage/gallery-2.jpeg",
+      "/images/projects/formula-vintage/gallery-3.jpeg",
+      "/images/projects/formula-vintage/gallery-4.jpeg",
+      "/images/projects/formula-vintage/gallery-5.jpeg",
     ],
     featured: true,
   },
@@ -159,11 +156,11 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Para a Sprey Zest, adotamos uma abordagem ousada e divertida em embalagem e branding. Fugindo da estética genérica de limpeza e frescor, inserimos energia e personalidade em cada detalhe para destacar o produto nas prateleiras e encantar o consumidor.",
     tags: ["Design de Website", "Branding"],
-    coverImage: "https://framerusercontent.com/images/BUMWJfM7FAxHoEYXhMjW881wM.png",
+    coverImage: "/images/projects/sprey-zest/cover.png",
     gallery: [
-      "https://framerusercontent.com/images/OS1vfDT4H5nB1zNJVbXEOlUPi7Q.png",
-      "https://framerusercontent.com/images/PbYUosRgJqZLyjgxHzFEkfpoWG4.png",
-      "https://framerusercontent.com/images/og6oJurln4A0kIuKHsNduPbJ52w.png",
+      "/images/projects/sprey-zest/gallery-1.png",
+      "/images/projects/sprey-zest/gallery-2.png",
+      "/images/projects/sprey-zest/gallery-3.png",
     ],
     featured: true,
   },
@@ -174,12 +171,12 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Para a Super-Pro, redefinimos o significado de ser profissional ao focar na mentalidade e na determinação por trás do sucesso, não apenas nas conquistas. O design destacou a garra e a paixão dos atletas, criando uma experiência marcante e inspiradora.",
     tags: ["App Desktop", "App Mobile"],
-    coverImage: "https://framerusercontent.com/images/VQY4WQ8E6fx261RhsoqM17bkt9E.png",
+    coverImage: "/images/projects/super-pro/cover.png",
     gallery: [
-      "https://framerusercontent.com/images/QkbMtMzh5ogYUcujuw1cyGf9358.jpeg",
-      "https://framerusercontent.com/images/TgCOD1g4P6yw0xSQEZhIozwxFM.png",
-      "https://framerusercontent.com/images/slcspMR1NaIfoLkOL2v9QNOYx1A.jpeg",
-      "https://framerusercontent.com/images/x5zSUyqafLvFikejlgiNcBkzPY.jpeg",
+      "/images/projects/super-pro/gallery-1.jpeg",
+      "/images/projects/super-pro/gallery-2.png",
+      "/images/projects/super-pro/gallery-3.jpeg",
+      "/images/projects/super-pro/gallery-4.jpeg",
     ],
     featured: true,
   },
@@ -190,13 +187,13 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Redefinimos o conceito de moradia moderna ao criar um design que desafia limites convencionais. Com foco em conforto, funcionalidade e elementos inesperados, transformamos o cotidiano em algo extraordinário e memorável.",
     tags: ["App Mobile", "Branding", "Design de Website"],
-    coverImage: "https://framerusercontent.com/images/Z1w2O7B5xsN3Y7XkKgBi9kFOgps.jpg",
+    coverImage: "/images/projects/architech-buildings/cover.jpg",
     gallery: [
-      "https://framerusercontent.com/images/Z1w2O7B5xsN3Y7XkKgBi9kFOgps.jpg",
-      "https://framerusercontent.com/images/ljM8eWcOhVhTvZlGc4tCDt64.jpg",
-      "https://framerusercontent.com/images/qABwqIx0xbg95cqrqAiOHmoqwE.jpg",
-      "https://framerusercontent.com/images/BFvN8RfAXGmenGL1h9PCWyfFH8.jpg",
-      "https://framerusercontent.com/images/7WfroAh6YAklX3g1ndBbqQiPU.jpg",
+      "/images/projects/architech-buildings/cover.jpg",
+      "/images/projects/architech-buildings/gallery-2.jpg",
+      "/images/projects/architech-buildings/gallery-3.jpg",
+      "/images/projects/architech-buildings/gallery-4.jpg",
+      "/images/projects/architech-buildings/gallery-5.jpg",
     ],
     featured: true,
   },
@@ -207,12 +204,12 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Para a campanha da Posnen Gallery, subvertemos o formato tradicional de anúncios esportivos ao focar na personalidade irreverente e marcante, misturando humor com momentos icônicos para criar uma abordagem autêntica e impossível de ignorar.",
     tags: ["App Desktop", "Branding"],
-    coverImage: "https://framerusercontent.com/images/LkWwLYjfyz11kSnPpnkilkePu4.jpeg",
+    coverImage: "/images/projects/posnen-gallery/cover.jpeg",
     gallery: [
-      "https://framerusercontent.com/images/MGFJwNkOZt6fFme13ZqrLSiOC4.jpeg",
-      "https://framerusercontent.com/images/AyJZJN96bp8cjRQn94AIn7TKz8c.jpeg",
-      "https://framerusercontent.com/images/zgIEf2377LJEXQtTxAi8NrNAD3I.jpeg",
-      "https://framerusercontent.com/images/ABYyAHHzLX7jyzpGgnp6mzoutYU.jpeg",
+      "/images/projects/posnen-gallery/gallery-1.jpeg",
+      "/images/projects/posnen-gallery/gallery-2.jpeg",
+      "/images/projects/posnen-gallery/gallery-3.jpeg",
+      "/images/projects/posnen-gallery/gallery-4.jpeg",
     ],
   },
   {
@@ -222,13 +219,13 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Para a Fringe Sports, rompemos com o padrão competitivo da publicidade esportiva tradicional. Destacamos o lado singular e imprevisível de modalidades menos conhecidas, colocando essas histórias no centro das atenções com personalidade.",
     tags: ["App Desktop", "Entretenimento", "Branding"],
-    coverImage: "https://framerusercontent.com/images/6Vn4QOj5mZBiplXelesm1fEO4U.jpeg",
+    coverImage: "/images/projects/fringe-sports/cover.jpeg",
     gallery: [
-      "https://framerusercontent.com/images/lXuUBBR4ashwqHsqbivrB7IFA.jpeg",
-      "https://framerusercontent.com/images/uKhWUkULWXHPUnHDqG3AiL8bm48.jpeg",
-      "https://framerusercontent.com/images/1DeUMJp8FoRYfnMc8dGh6Y4sU.jpeg",
-      "https://framerusercontent.com/images/Khz5o0Pc0fzvjxuAs97hWflfE5c.jpeg",
-      "https://framerusercontent.com/images/f4slYubBF8Ds6C2XL8OcwApEM.jpeg",
+      "/images/projects/fringe-sports/gallery-1.jpeg",
+      "/images/projects/fringe-sports/gallery-2.jpeg",
+      "/images/projects/fringe-sports/gallery-3.jpeg",
+      "/images/projects/fringe-sports/gallery-4.jpeg",
+      "/images/projects/fringe-sports/gallery-5.jpeg",
     ],
   },
   {
@@ -238,12 +235,12 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Para a Lot and Coin, desenvolvemos uma identidade de marca que une confiança e entusiasmo. Focando na adrenalina dos leilões e no valor de cada peça, criamos uma experiência que equilibra tradição e modernidade para colecionadores e compradores.",
     tags: ["App Mobile", "Branding"],
-    coverImage: "https://framerusercontent.com/images/PaXzM5U2pqB5P6SmZCulCfb832k.png",
+    coverImage: "/images/projects/lot-and-coin/cover.png",
     gallery: [
-      "https://framerusercontent.com/images/PaXzM5U2pqB5P6SmZCulCfb832k.png",
-      "https://framerusercontent.com/images/k3UyXD0Em6P3nMKyhl8SR4bWg.png",
-      "https://framerusercontent.com/images/KX0VXvtQAAUjeouuE2ZJZWQvVo.png",
-      "https://framerusercontent.com/images/sSUTYDWeBRkQsCJFh5Cekpbk7w.png",
+      "/images/projects/lot-and-coin/cover.png",
+      "/images/projects/lot-and-coin/gallery-2.png",
+      "/images/projects/lot-and-coin/gallery-3.png",
+      "/images/projects/lot-and-coin/gallery-4.png",
     ],
   },
   {
@@ -253,13 +250,13 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Para a Motor Skin, abraçamos a energia bruta do automobilismo enquanto evidenciamos a precisão e o acabamento artesanal dos equipamentos. O design combinou estética robusta e funcionalidade refinada, traduzindo a adrenalina das pistas.",
     tags: ["Landing Page", "Branding", "App Mobile"],
-    coverImage: "https://framerusercontent.com/images/ytCsUJy7gHzpfZekSM0HGbWB9M.jpeg",
+    coverImage: "/images/projects/motor-skin/cover.jpeg",
     gallery: [
-      "https://framerusercontent.com/images/ytCsUJy7gHzpfZekSM0HGbWB9M.jpeg",
-      "https://framerusercontent.com/images/ThUqZEbQpjFlkLhOtab6cmURaLc.jpeg",
-      "https://framerusercontent.com/images/QonTuaUdP3O3Wi9PIHajbzZoY.jpeg",
-      "https://framerusercontent.com/images/s9EUqIyEtfeA8tr4zqKaME7iNII.jpeg",
-      "https://framerusercontent.com/images/aFpEYbmpxOQNG5nty23wug6I.jpeg",
+      "/images/projects/motor-skin/cover.jpeg",
+      "/images/projects/motor-skin/gallery-2.jpeg",
+      "/images/projects/motor-skin/gallery-3.jpeg",
+      "/images/projects/motor-skin/gallery-4.jpeg",
+      "/images/projects/motor-skin/gallery-5.jpeg",
     ],
   },
 ];
@@ -281,7 +278,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
       "“Seu olhar apurado para os detalhes e sua abordagem inovadora impressionaram nossa equipe, transformando desafios em soluções criativas que o diferenciam.”",
     author: "Maya Lopez",
     role: "CEO, Fundwizz",
-    avatar: "https://framerusercontent.com/images/vaGwxP5Q1rrfPrJWzUgQEKNI3d4.jpeg",
+    avatar: "/images/testimonials/maya-lopez.jpeg",
   },
   {
     index: "02",
@@ -289,7 +286,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
       "“Saullo elevou a clareza do nosso produto e entregou um sistema visual consistente em tempo recorde, conectando marca e interface sem atritos.”",
     author: "Lucas Mendes",
     role: "Diretor de Produto, Nexa",
-    avatar: "https://framerusercontent.com/images/HXxqdOgeSyp0Pa6ApRv3XDvEZ4I.jpeg",
+    avatar: "/images/testimonials/lucas-mendes.jpeg",
   },
   {
     index: "03",
@@ -297,7 +294,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
       "“Trabalhar com o Saullo foi decisivo para o nosso reposicionamento. Cada interação e detalhe tipográfico trouxe impacto real para nossos clientes.”",
     author: "Carla Ferreira",
     role: "Fundadora, Studio Kora",
-    avatar: "https://framerusercontent.com/images/g2ytds0rbKSOU0uWIsl2tuVkyAc.jpeg",
+    avatar: "/images/testimonials/carla-ferreira.jpeg",
   },
 ];
 
