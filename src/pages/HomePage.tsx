@@ -91,7 +91,7 @@ export function HomePage() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       {/* 1. HERO (100vh) */}
-      <section className="relative w-full h-screen min-h-[680px] bg-[var(--bg-dark)] overflow-hidden flex flex-col justify-center">
+      <section className="relative w-full h-screen min-h-[680px] bg-[#e3e3e3] overflow-hidden flex flex-col justify-center">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -101,21 +101,21 @@ export function HomePage() {
           <Navbar variant="light" />
         </motion.div>
 
-        {/* Background Hero Image: Zoom-out -> tactile "settle" landing */}
+        {/* Background Hero Image: Zoom-out stopping cleanly at 1.0 (never < 1) */}
         <motion.div
           initial={
             prefersReducedMotion
               ? false
-              : { scale: 1.28, opacity: 0.25 }
+              : { scale: 1.28, opacity: 0.35 }
           }
           animate={
             prefersReducedMotion
               ? { scale: 1, opacity: 1 }
-              : { scale: [1.28, 0.985, 1], opacity: [0.25, 1, 1] }
+              : { scale: [1.28, 1.0, 1.012, 1.0], opacity: [0.35, 1, 1, 1] }
           }
           transition={{
             duration: 1.05,
-            times: [0, 0.78, 1],
+            times: [0, 0.72, 0.86, 1],
             ease: [0.22, 1, 0.36, 1],
           }}
           className="absolute inset-0 z-0 pointer-events-none will-change-transform"
