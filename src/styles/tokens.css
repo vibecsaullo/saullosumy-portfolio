@@ -193,7 +193,7 @@
   --border: #c4bfbf;
   --border-dark: #403b3b;
   --surface-subtle: #ebeaea;
-  --accent: #B6ED6B;
+  --accent: #82E61E;
   --accent-fg: #121111;
   --card-bg: #ffffff;
 
@@ -214,7 +214,7 @@
     --muted: #a7a0a0;
     --border: #403b3b;
     --surface-subtle: #222020;
-    --accent: #B6ED6B;
+    --accent: #82E61E;
     --card-bg: #1b1a1a;
     --shadow-card: 0px 4px 16px 0px rgba(0, 0, 0, 0.55);
   }
