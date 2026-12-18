@@ -11,29 +11,27 @@ import { ProjectCard } from '../components/ProjectCard';
 import { TrustLogos } from '../components/TrustLogos';
 import { SocialIcon } from '../components/SocialIcon';
 import { Reveal } from '../components/Reveal';
+import { ScrollRevealText } from '../components/ScrollRevealText';
 import { Footer } from '../components/Footer';
 
-function HighlightWord({
-  word,
+function HighlightChar({
+  char,
   index,
   total,
   progress,
 }: {
-  word: string;
+  char: string;
   index: number;
   total: number;
   progress: MotionValue<number>;
 }) {
-  const start = (index / total) * 0.72;
-  const end = Math.min(1, start + 0.14);
-  const opacity = useTransform(progress, [start, end], [0.22, 1]);
+  const start = (index / total) * 0.82;
+  const end = Math.min(1, start + Math.max(0.04, 2 / total));
+  const opacity = useTransform(progress, [start, end], [0.16, 1]);
 
   return (
-    <motion.span
-      style={{ opacity, color: 'var(--fg)' }}
-      className="inline-block mr-[0.26em]"
-    >
-      {word}
+    <motion.span style={{ opacity, color: 'var(--fg)' }} className="inline">
+      {char}
     </motion.span>
   );
 }
@@ -71,7 +69,7 @@ export function HomePage() {
 
   const featuredProjects = PROJECTS.filter((p) => p.featured);
   const currentTestimonial = TESTIMONIALS[activeTestimonial];
-  const quoteWords = currentTestimonial.quote.split(' ');
+  const quoteChars = Array.from(currentTestimonial.quote);
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
@@ -132,16 +130,18 @@ export function HomePage() {
       <section className="w-full bg-[var(--bg)] pb-24 md:pb-32">
         <SectionHeader title={INTRO.label} />
 
-        <div className="max-w-[1440px] mx-auto px-5 pt-20 md:pt-28 flex flex-col items-center text-center">
-          <Reveal className="max-w-[920px] flex flex-col items-center gap-8">
-            <p className="m-0 text-lead text-[var(--fg)]">{INTRO.lead}</p>
-            <p className="m-0 max-w-[680px] text-[16px] md:text-[18px] leading-[1.5] text-[var(--muted)]">
-              {INTRO.body}
-            </p>
-            <div className="pt-4">
+        <div className="max-w-[1440px] mx-auto px-5 pt-20 md:pt-[120px] flex flex-col gap-12 md:gap-[60px]">
+          <ScrollRevealText text={INTRO.lead} indent />
+
+          <div className="w-full flex flex-col lg:flex-row lg:items-end gap-8">
+            <div className="hidden lg:block lg:flex-1" aria-hidden="true" />
+            <Reveal className="flex-1 flex flex-col items-start gap-10 md:gap-[60px]">
+              <p className="m-0 max-w-[530px] text-left text-[16px] md:text-[18px] leading-[1.45] tracking-[0.01em] text-[var(--muted)]">
+                {INTRO.body}
+              </p>
               <PillButton label={INTRO.cta} href="#projetos" />
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -261,14 +261,14 @@ export function HomePage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="m-0 text-service-title leading-[1.06]"
+                className="m-0 text-left font-display text-[32px] sm:text-[48px] lg:text-[72px] font-semibold leading-[1.06] lg:leading-[74px] tracking-[-0.03em]"
               >
-                {quoteWords.map((word, idx) => (
-                  <HighlightWord
+                {quoteChars.map((char, idx) => (
+                  <HighlightChar
                     key={`${currentTestimonial.index}-${idx}`}
-                    word={word}
+                    char={char}
                     index={idx}
-                    total={quoteWords.length}
+                    total={quoteChars.length}
                     progress={quoteProgress}
                   />
                 ))}
