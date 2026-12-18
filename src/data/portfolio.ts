@@ -49,7 +49,7 @@ export interface FactItem {
 
 export const SITE = {
   brand: "© Saullo Design & Estratégia",
-  marqueeName: "Saullo —",
+  marqueeName: "Saullo Sumiyoshi - Web Design -",
   footerMarquee: "Fale Comigo —",
   roles: ["Web Designer", "Diretor de Arte"],
   office: "Av. Paulista, São Paulo — SP, Brasil",

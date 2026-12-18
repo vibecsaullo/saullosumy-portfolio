@@ -92,7 +92,7 @@ export function HomePage() {
         <div className="relative z-10 w-full pointer-events-none mix-blend-exclusion">
           <InfiniteMarquee
             text={SITE.marqueeName}
-            durationSeconds={20}
+            durationSeconds={42}
             className="text-marquee text-white"
           />
         </div>
