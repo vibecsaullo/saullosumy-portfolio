@@ -106,7 +106,7 @@ export function ContactPage() {
               <div className="pt-4">
                 <button
                   type="submit"
-                  className="rounded-full bg-[var(--fg)] text-[var(--bg)] px-10 py-4 text-[16px] font-medium border-0 cursor-pointer transition-colors duration-300 hover:bg-[var(--accent)] hover:text-white"
+                  className="rounded-full bg-[var(--fg)] text-[var(--bg)] px-10 py-4 text-[16px] font-medium border-0 cursor-pointer transition-colors duration-300 hover:bg-[var(--accent)] hover:text-[#121111]"
                 >
                   Enviar Mensagem
                 </button>

@@ -33,7 +33,7 @@ export function Footer() {
           type="button"
           onClick={handleBackToTop}
           aria-label="Voltar ao topo"
-          className="hidden md:flex absolute top-6 right-5 z-20 w-12 h-12 rounded-full bg-white text-[#151414] items-center justify-center border-0 shadow-sm cursor-pointer transition-transform duration-300 hover:scale-110 hover:bg-[var(--accent)] hover:text-white"
+          className="hidden md:flex absolute top-6 right-5 z-20 w-12 h-12 rounded-full bg-white text-[#151414] items-center justify-center border-0 shadow-sm cursor-pointer transition-transform duration-300 hover:scale-110 hover:bg-[var(--accent)] hover:text-[#121111]"
         >
           <ArrowUp className="w-5 h-5" />
         </button>

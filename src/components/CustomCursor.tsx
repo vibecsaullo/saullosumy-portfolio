@@ -66,7 +66,7 @@ export function CustomCursor() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.5 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="w-[78px] h-[78px] rounded-full bg-[var(--accent)] text-white font-display text-[15px] font-medium flex items-center justify-center shadow-lg"
+            className="w-[78px] h-[78px] rounded-full bg-[var(--accent)] text-[#121111] font-display text-[15px] font-medium flex items-center justify-center shadow-lg"
           >
             {label}
           </motion.div>

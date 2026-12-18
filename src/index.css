@@ -114,7 +114,7 @@
 
 .wipe-row:hover,
 .wipe-row:focus-visible {
-  color: #ffffff;
+  color: var(--accent-fg, #121111);
 }
 
 .wipe-row > * {
@@ -185,7 +185,7 @@
 .pill-btn:hover,
 .pill-btn:focus-visible {
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--accent-fg, #121111);
 }
 
 .pill-btn-text-wrap {
