@@ -261,25 +261,25 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. FEATURED PROJECTS (DARK SECTION) */}
+      {/* 4. FEATURED PROJECTS (DARK SECTION — STICKY STACK ON ALL VIEWPORTS) */}
       <section
         id="projetos"
-        className="w-full bg-[var(--bg-dark)] text-white pb-10 md:pb-16"
+        className="w-full bg-[var(--bg-dark)] text-white pb-8 md:pb-16"
       >
         <SectionHeader title="Projetos" dark />
 
-        <div className="max-w-[1600px] mx-auto px-4 md:px-5 pt-6 md:pt-8 flex flex-col gap-5 lg:gap-0">
+        <div className="max-w-[1600px] mx-auto px-4 md:px-5 pt-4 md:pt-8 flex flex-col">
           {featuredProjects.map((project, idx) => (
             <div
               key={project.slug}
-              className="lg:sticky lg:top-0 lg:h-screen lg:overflow-hidden flex items-center py-0 lg:py-8 bg-[var(--bg-dark)]"
+              className="sticky top-0 h-[100svh] lg:h-screen overflow-hidden flex items-center py-4 lg:py-8 bg-[var(--bg-dark)]"
               style={{ zIndex: idx + 1 }}
             >
               <ProjectCard
                 project={project}
                 variant="large"
                 darkSurface
-                imageOnlyOnMobile
+                hideDescriptionOnMobile
               />
             </div>
           ))}

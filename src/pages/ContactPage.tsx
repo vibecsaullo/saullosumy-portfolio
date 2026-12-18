@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { SITE } from '../data/portfolio';
 import { Navbar } from '../components/Navbar';
-import { PillButton } from '../components/PillButton';
 import { SocialIcon } from '../components/SocialIcon';
 import { Reveal } from '../components/Reveal';
 import { Footer } from '../components/Footer';
@@ -59,8 +58,8 @@ export function ContactPage() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <input
                   type="text"
                   required
@@ -69,7 +68,7 @@ export function ContactPage() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Seu nome"
                   aria-label="Seu nome"
-                  className="w-full px-5 py-4 rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)]/60 text-[16px] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                  className="w-full px-0 py-3.5 rounded-none border-0 border-b border-[var(--border)] bg-transparent text-[16px] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                 />
                 <input
                   type="text"
@@ -78,7 +77,7 @@ export function ContactPage() {
                   onChange={(e) => setJobTitle(e.target.value)}
                   placeholder="Cargo"
                   aria-label="Cargo"
-                  className="w-full px-5 py-4 rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)]/60 text-[16px] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                  className="w-full px-0 py-3.5 rounded-none border-0 border-b border-[var(--border)] bg-transparent text-[16px] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                 />
               </div>
 
@@ -90,22 +89,27 @@ export function ContactPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="E-mail"
                 aria-label="E-mail"
-                className="w-full px-5 py-4 rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)]/60 text-[16px] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                className="w-full px-0 py-3.5 rounded-none border-0 border-b border-[var(--border)] bg-transparent text-[16px] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
               />
 
               <textarea
                 required
                 name="message"
-                rows={5}
+                rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Mensagem"
                 aria-label="Mensagem"
-                className="w-full px-5 py-4 rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)]/60 text-[16px] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors resize-y"
+                className="w-full px-0 py-3.5 rounded-none border-0 border-b border-[var(--border)] bg-transparent text-[16px] text-[var(--fg)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors resize-y"
               />
 
-              <div className="pt-2">
-                <PillButton label="Enviar Mensagem" type="submit" />
+              <div className="pt-4">
+                <button
+                  type="submit"
+                  className="rounded-full bg-[var(--fg)] text-[var(--bg)] px-10 py-4 text-[16px] font-medium border-0 cursor-pointer transition-colors duration-300 hover:bg-[var(--accent)] hover:text-white"
+                >
+                  Enviar Mensagem
+                </button>
               </div>
             </form>
           </Reveal>

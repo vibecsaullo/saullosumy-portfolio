@@ -5,14 +5,14 @@ interface ProjectCardProps {
   project: ProjectItem;
   variant?: 'large' | 'compact';
   darkSurface?: boolean;
-  imageOnlyOnMobile?: boolean;
+  hideDescriptionOnMobile?: boolean;
 }
 
 export function ProjectCard({
   project,
   variant = 'large',
   darkSurface = false,
-  imageOnlyOnMobile = false,
+  hideDescriptionOnMobile = false,
 }: ProjectCardProps) {
   if (variant === 'compact') {
     return (
@@ -31,7 +31,7 @@ export function ProjectCard({
           />
         </div>
         <div className="px-2 pt-4 pb-2 flex items-baseline justify-between gap-4">
-          <h3 className="text-[24px] md:text-[32px] font-semibold leading-tight tracking-[-0.03em] text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
+          <h3 className="text-[22px] md:text-[32px] font-semibold leading-tight tracking-[-0.03em] text-[var(--fg)] group-hover:text-[var(--accent)] transition-colors">
             {project.title}
           </h3>
           <span className="font-mono-dm text-[14px] md:text-[16px] text-[var(--muted)] shrink-0">
@@ -54,13 +54,13 @@ export function ProjectCard({
       data-cursor="Ver"
       className="group grid grid-cols-1 lg:grid-cols-12 gap-3 w-full no-underline lg:h-[calc(100vh-112px)] lg:max-h-[760px] lg:min-h-[540px]"
     >
-      {/* Left Panel: Separate Rounded Image Frame */}
+      {/* Left / Top Panel: Separate Rounded Image Frame */}
       <div
         className={`lg:col-span-8 overflow-hidden rounded-[16px] border ${
           darkSurface ? 'border-[#333030] bg-[#181717]' : 'border-[var(--border)] bg-[var(--surface-subtle)]'
         } ${
-          imageOnlyOnMobile
-            ? 'aspect-[3/4] sm:aspect-[4/3] lg:aspect-auto lg:h-full'
+          hideDescriptionOnMobile
+            ? 'h-[43svh] sm:h-[48svh] lg:h-full'
             : 'aspect-[16/11] lg:aspect-auto lg:h-full'
         }`}
       >
@@ -73,29 +73,31 @@ export function ProjectCard({
         />
       </div>
 
-      {/* Right Panel: Separate Rounded Bordered Info Card */}
+      {/* Right / Bottom Panel: Separate Rounded Bordered Info Card */}
       <div
-        className={`${
-          imageOnlyOnMobile ? 'hidden lg:flex' : 'flex'
-        } lg:col-span-4 rounded-[16px] border ${panelSurface} p-6 sm:p-8 lg:p-9 flex-col justify-between lg:h-full`}
+        className={`lg:col-span-4 rounded-[16px] border ${panelSurface} p-5 sm:p-7 lg:p-9 flex flex-col justify-between lg:h-full`}
       >
         <div className="flex flex-col">
-          <p className={`m-0 font-mono-dm text-[15px] md:text-[16px] ${mutedText} mb-4`}>
+          <p className={`m-0 font-mono-dm text-[15px] md:text-[16px] ${mutedText} mb-2 lg:mb-4`}>
             {project.year}
           </p>
-          <h3 className="m-0 text-[36px] sm:text-[44px] xl:text-[56px] font-semibold leading-[1.02] tracking-[-0.035em] mb-6 group-hover:text-[var(--accent)] transition-colors">
+          <h3 className="m-0 text-[28px] sm:text-[38px] xl:text-[56px] font-semibold leading-[1.04] tracking-[-0.035em] mb-4 lg:mb-6 group-hover:text-[var(--accent)] transition-colors">
             {project.title}
           </h3>
-          <p className={`m-0 text-[15px] md:text-[17px] leading-[1.5] ${mutedText}`}>
+          <p
+            className={`m-0 text-[15px] md:text-[17px] leading-[1.5] ${mutedText} ${
+              hideDescriptionOnMobile ? 'hidden lg:block' : 'block'
+            }`}
+          >
             {project.description}
           </p>
         </div>
 
-        <div className={`mt-8 flex flex-col divide-y ${dividerBorder}`}>
+        <div className={`mt-2 lg:mt-8 flex flex-col divide-y ${dividerBorder}`}>
           {project.tags.map((tag) => (
             <div
               key={tag}
-              className={`py-3 first:pt-0 last:pb-0 text-[15px] md:text-[16px] font-normal ${mutedText}`}
+              className={`py-2.5 lg:py-3 first:pt-0 last:pb-0 text-[14px] md:text-[16px] font-normal ${mutedText}`}
             >
               {tag}
             </div>

@@ -58,7 +58,7 @@ export const SITE = {
   phone: "+55 11 99999-9999",
   phoneHref: "tel:+5511999999999",
   heroImage: "/images/site/hero-saullo.webp",
-  aboutImage: "/images/site/about.webp",
+  aboutImage: "/images/site/hero-saullo.webp",
   footerImage: "/images/site/footer-saullo.webp",
   socials: [
     { label: "LinkedIn", url: "https://linkedin.com", icon: "linkedin" as const },

@@ -41,32 +41,33 @@ export function AboutPage() {
       <Navbar variant="dark" />
 
       <main>
-        {/* Intro Editorial */}
-        <section className="max-w-[1440px] mx-auto px-5 pt-10 md:pt-16 pb-20 md:pb-28">
-          <Reveal>
-            <h1 className="m-0 text-lead md:text-[40px] lg:text-[48px] font-semibold leading-[1.12] tracking-[-0.033em] text-[var(--fg)] max-w-[1160px] mb-14 md:mb-20">
-              {ABOUT_CONTENT.headline}
-            </h1>
-          </Reveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <Reveal className="lg:col-span-5" delay={0.05}>
-              <div className="overflow-hidden rounded-[20px] bg-[var(--surface-subtle)]">
+        {/* Intro Editorial (inline portrait wrapping headline, matching original) */}
+        <section className="max-w-[1440px] mx-auto px-5 pt-8 md:pt-16 pb-20 md:pb-28">
+          <Reveal className="mb-12 md:mb-20">
+            <div className="relative">
+              <div className="float-left mr-5 mb-2 w-[78px] h-[96px] sm:w-[116px] sm:h-[140px] lg:w-[152px] lg:h-[180px] overflow-hidden rounded-[12px] bg-[#e3e3e3]">
                 <img
                   src={SITE.aboutImage}
                   alt="Saullo em estúdio"
                   fetchPriority="high"
                   decoding="async"
-                  className="w-full h-auto object-cover block"
+                  className="w-full h-full object-cover object-center block"
                 />
               </div>
-            </Reveal>
+              <h1 className="m-0 text-[28px] sm:text-[40px] lg:text-[56px] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--fg)]">
+                {ABOUT_CONTENT.headline}
+              </h1>
+              <div className="clear-both" />
+            </div>
+          </Reveal>
 
-            <Reveal className="lg:col-span-7 flex flex-col gap-6 pt-2" delay={0.12}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+            <div className="hidden lg:block lg:col-span-5" aria-hidden="true" />
+            <Reveal className="lg:col-span-7 flex flex-col gap-6" delay={0.08}>
               {ABOUT_CONTENT.paragraphs.map((p, idx) => (
                 <p
                   key={idx}
-                  className="m-0 text-[16px] md:text-[18px] leading-[1.55] text-[var(--muted)] max-w-[640px]"
+                  className="m-0 text-[15px] md:text-[18px] leading-[1.55] text-[var(--muted)] max-w-[600px]"
                 >
                   {p}
                 </p>
