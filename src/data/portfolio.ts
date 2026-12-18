@@ -27,7 +27,8 @@ export interface OldProjectItem {
 
 export interface TestimonialItem {
   index: string;
-  quote: string;
+  quoteLead: string;
+  quoteHighlight: string;
   author: string;
   role: string;
   avatar: string;
@@ -274,24 +275,27 @@ export const OLD_PROJECTS: OldProjectItem[] = [
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     index: "01",
-    quote:
-      "“Seu olhar apurado para os detalhes e sua abordagem inovadora impressionaram nossa equipe, transformando desafios em soluções criativas que o diferenciam.”",
+    quoteLead: "“Seu olhar apurado para os detalhes e sua abordagem inovadora ",
+    quoteHighlight:
+      "impressionaram nossa equipe, transformando desafios em soluções criativas que o diferenciam.”",
     author: "Maya Lopez",
     role: "CEO, Fundwizz",
     avatar: "/images/testimonials/maya-lopez.webp",
   },
   {
     index: "02",
-    quote:
-      "“Saullo elevou a clareza do nosso produto e entregou um sistema visual consistente em tempo recorde, conectando marca e interface sem atritos.”",
+    quoteLead: "“Saullo elevou a clareza do nosso produto e entregou um sistema visual ",
+    quoteHighlight:
+      "consistente em tempo recorde, conectando marca e interface sem atritos.”",
     author: "Lucas Mendes",
     role: "Diretor de Produto, Nexa",
     avatar: "/images/testimonials/lucas-mendes.webp",
   },
   {
     index: "03",
-    quote:
-      "“Trabalhar com o Saullo foi decisivo para o nosso reposicionamento. Cada interação e detalhe tipográfico trouxe impacto real para nossos clientes.”",
+    quoteLead: "“Trabalhar com o Saullo foi decisivo para o nosso reposicionamento. ",
+    quoteHighlight:
+      "Cada interação e detalhe tipográfico trouxe impacto real para nossos clientes.”",
     author: "Carla Ferreira",
     role: "Fundadora, Studio Kora",
     avatar: "/images/testimonials/carla-ferreira.webp",

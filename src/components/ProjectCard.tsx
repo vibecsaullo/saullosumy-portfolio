@@ -4,15 +4,20 @@ import type { ProjectItem } from '../data/portfolio';
 interface ProjectCardProps {
   project: ProjectItem;
   variant?: 'large' | 'compact';
+  darkSurface?: boolean;
 }
 
-export function ProjectCard({ project, variant = 'large' }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  variant = 'large',
+  darkSurface = false,
+}: ProjectCardProps) {
   if (variant === 'compact') {
     return (
       <Link
         to={`/projects/${project.slug}`}
         data-cursor="Ver"
-        className="group block bg-[var(--card-bg)] border border-[var(--border)]/30 rounded-[20px] p-3 shadow-[var(--shadow-card)] no-underline text-[var(--fg)] transition-transform duration-300 hover:-translate-y-1"
+        className="group block bg-[var(--card-bg)] border border-[var(--border)]/50 rounded-[16px] p-3 no-underline text-[var(--fg)] transition-transform duration-300 hover:-translate-y-1"
       >
         <div className="aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-[#1b1a1a]">
           <img
@@ -35,46 +40,58 @@ export function ProjectCard({ project, variant = 'large' }: ProjectCardProps) {
     );
   }
 
+  const panelSurface = darkSurface
+    ? 'bg-[#121111] border-[#333030] text-white'
+    : 'bg-[var(--bg)] border-[var(--border)] text-[var(--fg)]';
+  const mutedText = darkSurface ? 'text-[#a7a0a0]' : 'text-[var(--muted)]';
+  const dividerBorder = darkSurface ? 'divide-[#333030]' : 'divide-[var(--border)]';
+
   return (
     <Link
       to={`/projects/${project.slug}`}
       data-cursor="Ver"
-      className="group block w-full bg-[var(--card-bg)] border border-[var(--border)]/30 rounded-[20px] p-3 shadow-[var(--shadow-card)] no-underline text-[var(--fg)]"
+      className="group grid grid-cols-1 lg:grid-cols-12 gap-3 w-full no-underline lg:h-[calc(100vh-112px)] lg:max-h-[760px] lg:min-h-[540px]"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
-        <div className="lg:col-span-7 overflow-hidden rounded-[12px] bg-[#1b1a1a] aspect-[16/11] lg:aspect-auto lg:min-h-[460px] xl:min-h-[540px]">
-          <img
-            src={project.coverImage}
-            alt={project.title}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          />
+      {/* Left Panel: Separate Rounded Image Frame */}
+      <div
+        className={`lg:col-span-8 overflow-hidden rounded-[16px] border ${
+          darkSurface ? 'border-[#333030] bg-[#181717]' : 'border-[var(--border)] bg-[var(--surface-subtle)]'
+        } aspect-[16/11] lg:aspect-auto lg:h-full`}
+      >
+        <img
+          src={project.coverImage}
+          alt={project.title}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+      </div>
+
+      {/* Right Panel: Separate Rounded Bordered Info Card */}
+      <div
+        className={`lg:col-span-4 rounded-[16px] border ${panelSurface} p-6 sm:p-8 lg:p-9 flex flex-col justify-between lg:h-full`}
+      >
+        <div className="flex flex-col">
+          <p className={`m-0 font-mono-dm text-[15px] md:text-[16px] ${mutedText} mb-4`}>
+            {project.year}
+          </p>
+          <h3 className="m-0 text-[36px] sm:text-[44px] xl:text-[56px] font-semibold leading-[1.02] tracking-[-0.035em] mb-6 group-hover:text-[var(--accent)] transition-colors">
+            {project.title}
+          </h3>
+          <p className={`m-0 text-[15px] md:text-[17px] leading-[1.5] ${mutedText}`}>
+            {project.description}
+          </p>
         </div>
 
-        <div className="lg:col-span-5 flex flex-col justify-between py-3 px-2 lg:py-6 lg:pr-5">
-          <div>
-            <p className="font-mono-dm text-[16px] md:text-[18px] text-[var(--muted)] mb-4">
-              {project.year}
-            </p>
-            <h3 className="text-card-title text-[var(--fg)] mb-5 group-hover:text-[var(--accent)] transition-colors">
-              {project.title}
-            </h3>
-            <p className="text-[16px] md:text-[18px] leading-[1.45] text-[var(--muted)]">
-              {project.description}
-            </p>
-          </div>
-
-          <div className="mt-8 pt-4 flex flex-col">
-            {project.tags.map((tag) => (
-              <div
-                key={tag}
-                className="border-t border-[var(--border)] py-3 text-[15px] md:text-[16px] font-medium text-[var(--fg)] flex items-center justify-between"
-              >
-                <span>{tag}</span>
-              </div>
-            ))}
-          </div>
+        <div className={`mt-8 flex flex-col divide-y ${dividerBorder}`}>
+          {project.tags.map((tag) => (
+            <div
+              key={tag}
+              className={`py-3 first:pt-0 last:pb-0 text-[15px] md:text-[16px] font-normal ${mutedText}`}
+            >
+              {tag}
+            </div>
+          ))}
         </div>
       </div>
     </Link>

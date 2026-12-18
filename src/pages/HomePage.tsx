@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { INTRO, PROJECTS, SERVICES, SITE, TESTIMONIALS } from '../data/portfolio';
 import { Navbar } from '../components/Navbar';
@@ -20,18 +18,23 @@ function HighlightChar({
   index,
   total,
   progress,
+  accent,
 }: {
   char: string;
   index: number;
   total: number;
   progress: MotionValue<number>;
+  accent: boolean;
 }) {
   const start = (index / total) * 0.82;
   const end = Math.min(1, start + Math.max(0.04, 2 / total));
   const opacity = useTransform(progress, [start, end], [0.16, 1]);
 
   return (
-    <motion.span style={{ opacity, color: 'var(--fg)' }} className="inline">
+    <motion.span
+      style={{ opacity, color: accent ? 'var(--accent)' : 'var(--fg)' }}
+      className="inline"
+    >
       {char}
     </motion.span>
   );
@@ -73,7 +76,9 @@ export function HomePage() {
 
   const featuredProjects = PROJECTS.filter((p) => p.featured);
   const currentTestimonial = TESTIMONIALS[activeTestimonial];
-  const quoteChars = Array.from(currentTestimonial.quote);
+  const leadChars = Array.from(currentTestimonial.quoteLead);
+  const highlightChars = Array.from(currentTestimonial.quoteHighlight);
+  const totalQuoteChars = leadChars.length + highlightChars.length;
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
@@ -213,119 +218,122 @@ export function HomePage() {
       {/* 4. FEATURED PROJECTS (DARK SECTION) */}
       <section
         id="projetos"
-        className="w-full bg-[var(--bg-dark)] text-white pb-24 md:pb-32"
+        className="w-full bg-[var(--bg-dark)] text-white pb-16 md:pb-24"
       >
         <SectionHeader title="Projetos" dark />
 
-        <div className="max-w-[1440px] mx-auto px-5 pt-12 md:pt-16 flex flex-col gap-12 lg:gap-0">
+        <div className="max-w-[1600px] mx-auto px-5 pt-8 md:pt-12 flex flex-col gap-10 lg:gap-0">
           {featuredProjects.map((project, idx) => (
             <div
               key={project.slug}
-              className="lg:sticky lg:top-0 lg:min-h-screen flex items-center py-4 lg:py-10"
+              className="lg:sticky lg:top-0 lg:min-h-screen flex items-center py-3 lg:py-8 bg-[var(--bg-dark)]"
               style={{ zIndex: idx + 1 }}
             >
-              <ProjectCard project={project} variant="large" />
+              <ProjectCard project={project} variant="large" darkSurface />
             </div>
           ))}
-
-          <div className="pt-10 lg:pt-16 flex justify-center">
-            <Link
-              to="/projects"
-              className="group inline-flex items-center gap-3 text-[18px] md:text-[20px] font-semibold text-white no-underline hover:text-[var(--accent)] transition-colors"
-            >
-              <span>Ver todos os projetos</span>
-              <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5" />
-            </Link>
-          </div>
         </div>
       </section>
 
       {/* 5. TESTIMONIALS */}
-      <section className="w-full bg-[var(--bg)] text-[var(--fg)] pb-20 md:pb-28">
+      <section className="w-full bg-[var(--bg)] text-[var(--fg)] pb-24 md:pb-36">
         <SectionHeader title="Depoimentos" />
 
         <div
           ref={quoteContainerRef}
-          className="max-w-[1440px] mx-auto px-5 pt-12 md:pt-20 flex flex-col gap-10 md:gap-14"
+          className="relative max-w-[1440px] mx-auto px-5 pt-16 md:pt-28 pb-8 flex flex-col lg:flex-row items-start lg:items-end justify-between gap-12"
         >
-          {/* Counter 01 /03 */}
-          <div className="flex items-baseline font-mono-dm text-[18px] leading-[26px]">
-            <span style={{ color: 'var(--accent)' }}>{currentTestimonial.index}</span>
-            <span style={{ color: 'var(--border)' }}>/0{TESTIMONIALS.length}</span>
-          </div>
+          {/* Centered Editorial Quote + Inline Counter + Author */}
+          <div className="w-full lg:max-w-[920px] lg:mx-auto flex flex-col gap-10">
+            <div className="relative min-h-[220px] md:min-h-[300px]">
+              {/* Inline Counter 01/03 sitting inside first-line indent */}
+              <div className="mb-4 sm:mb-0 sm:absolute sm:top-[12px] lg:top-[16px] sm:left-0 flex items-baseline font-mono-dm text-[16px] md:text-[18px] leading-none">
+                <span style={{ color: 'var(--accent)' }}>{currentTestimonial.index}</span>
+                <span style={{ color: 'var(--muted)' }}>/0{TESTIMONIALS.length}</span>
+              </div>
 
-          {/* Giant Editorial Quote */}
-          <div className="min-h-[180px] md:min-h-[240px]">
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={currentTestimonial.index}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="m-0 text-left font-display text-[32px] sm:text-[48px] lg:text-[72px] font-semibold leading-[1.06] lg:leading-[74px] tracking-[-0.03em]"
-              >
-                {quoteChars.map((char, idx) => (
-                  <HighlightChar
-                    key={`${currentTestimonial.index}-${idx}`}
-                    char={char}
-                    index={idx}
-                    total={quoteChars.length}
-                    progress={quoteProgress}
-                  />
-                ))}
-              </motion.p>
-            </AnimatePresence>
-          </div>
-
-          {/* Author & Avatars Selector */}
-          <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 pt-4">
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-2">
-                <span
-                  className="font-mono-dm text-[22px] font-normal"
-                  style={{ color: 'var(--accent)' }}
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={currentTestimonial.index}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="m-0 text-left font-display text-[30px] sm:text-[46px] lg:text-[68px] font-semibold leading-[1.08] lg:leading-[72px] tracking-[-0.035em] sm:indent-[140px] lg:indent-[180px]"
                 >
+                  {leadChars.map((char, idx) => (
+                    <HighlightChar
+                      key={`${currentTestimonial.index}-l-${idx}`}
+                      char={char}
+                      index={idx}
+                      total={totalQuoteChars}
+                      progress={quoteProgress}
+                      accent={false}
+                    />
+                  ))}
+                  {highlightChars.map((char, idx) => (
+                    <HighlightChar
+                      key={`${currentTestimonial.index}-h-${idx}`}
+                      char={char}
+                      index={leadChars.length + idx}
+                      total={totalQuoteChars}
+                      progress={quoteProgress}
+                      accent={true}
+                    />
+                  ))}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+
+            {/* Compact Author Block */}
+            <Reveal className="flex flex-col gap-0.5 pt-2">
+              <div className="flex items-center gap-2">
+                <span className="font-mono-dm text-[16px] font-semibold text-[var(--fg)]">
                   //
                 </span>
-                <h3 className="m-0 text-[24px] md:text-[32px] font-semibold tracking-[-0.03em] text-[var(--fg)]">
+                <h3 className="m-0 text-[18px] font-semibold tracking-[-0.02em] text-[var(--fg)]">
                   {currentTestimonial.author}
                 </h3>
               </div>
-              <p className="m-0 text-[16px] md:text-[18px] text-[var(--muted)] pl-7">
+              <p className="m-0 text-[16px] text-[var(--muted)] pl-6">
                 {currentTestimonial.role}
               </p>
-            </div>
+            </Reveal>
+          </div>
 
-            <div className="flex items-center gap-3" role="tablist" aria-label="Depoimentos de clientes">
-              {TESTIMONIALS.map((t, idx) => {
-                const isActive = idx === activeTestimonial;
-                return (
-                  <button
-                    key={t.index}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`Depoimento de ${t.author}`}
-                    onClick={() => setActiveTestimonial(idx)}
-                    className={`relative w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden p-0.5 bg-transparent cursor-pointer transition-all duration-300 ${
-                      isActive
-                        ? 'ring-2 ring-[var(--accent)] scale-105 opacity-100'
-                        : 'ring-1 ring-[var(--border)] opacity-55 hover:opacity-90'
-                    }`}
-                  >
-                    <img
-                      src={t.avatar}
-                      alt={t.author}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover rounded-full"
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </Reveal>
+          {/* Vertical Avatar Stack Pinned on Right Edge */}
+          <div
+            className="flex flex-row lg:flex-col items-center gap-3 lg:absolute lg:right-5 lg:bottom-8"
+            role="tablist"
+            aria-label="Depoimentos de clientes"
+          >
+            {TESTIMONIALS.map((t, idx) => {
+              const isActive = idx === activeTestimonial;
+              return (
+                <button
+                  key={t.index}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Depoimento de ${t.author}`}
+                  onClick={() => setActiveTestimonial(idx)}
+                  className={`relative w-14 h-14 md:w-16 md:h-16 rounded-full overflow-hidden p-[2px] bg-transparent cursor-pointer transition-all duration-300 ${
+                    isActive
+                      ? 'ring-2 ring-[var(--accent)] scale-105 opacity-100'
+                      : 'ring-1 ring-[var(--border)] grayscale opacity-70 hover:opacity-100 hover:grayscale-0'
+                  }`}
+                >
+                  <img
+                    src={t.avatar}
+                    alt={t.author}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover rounded-full"
+                  />
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 

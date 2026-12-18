@@ -19,8 +19,8 @@ export function CustomCursor() {
     setEnabled(true);
 
     const onPointerMove = (e: PointerEvent) => {
-      mouseX.set(e.clientX + 16);
-      mouseY.set(e.clientY + 16);
+      mouseX.set(e.clientX - 39);
+      mouseY.set(e.clientY - 39);
     };
 
     const onPointerOver = (e: PointerEvent) => {
@@ -62,11 +62,11 @@ export function CustomCursor() {
         {label && (
           <motion.div
             key={label}
-            initial={{ opacity: 0, scale: 0.7 }}
+            initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.7 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-[var(--accent)] text-white font-mono-dm text-[13px] uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg"
+            exit={{ opacity: 0, scale: 0.5 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="w-[78px] h-[78px] rounded-full bg-[var(--accent)] text-white font-display text-[15px] font-medium flex items-center justify-center shadow-lg"
           >
             {label}
           </motion.div>
