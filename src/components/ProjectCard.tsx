@@ -5,12 +5,14 @@ interface ProjectCardProps {
   project: ProjectItem;
   variant?: 'large' | 'compact';
   darkSurface?: boolean;
+  imageOnlyOnMobile?: boolean;
 }
 
 export function ProjectCard({
   project,
   variant = 'large',
   darkSurface = false,
+  imageOnlyOnMobile = false,
 }: ProjectCardProps) {
   if (variant === 'compact') {
     return (
@@ -56,7 +58,11 @@ export function ProjectCard({
       <div
         className={`lg:col-span-8 overflow-hidden rounded-[16px] border ${
           darkSurface ? 'border-[#333030] bg-[#181717]' : 'border-[var(--border)] bg-[var(--surface-subtle)]'
-        } aspect-[16/11] lg:aspect-auto lg:h-full`}
+        } ${
+          imageOnlyOnMobile
+            ? 'aspect-[3/4] sm:aspect-[4/3] lg:aspect-auto lg:h-full'
+            : 'aspect-[16/11] lg:aspect-auto lg:h-full'
+        }`}
       >
         <img
           src={project.coverImage}
@@ -69,7 +75,9 @@ export function ProjectCard({
 
       {/* Right Panel: Separate Rounded Bordered Info Card */}
       <div
-        className={`lg:col-span-4 rounded-[16px] border ${panelSurface} p-6 sm:p-8 lg:p-9 flex flex-col justify-between lg:h-full`}
+        className={`${
+          imageOnlyOnMobile ? 'hidden lg:flex' : 'flex'
+        } lg:col-span-4 rounded-[16px] border ${panelSurface} p-6 sm:p-8 lg:p-9 flex-col justify-between lg:h-full`}
       >
         <div className="flex flex-col">
           <p className={`m-0 font-mono-dm text-[15px] md:text-[16px] ${mutedText} mb-4`}>

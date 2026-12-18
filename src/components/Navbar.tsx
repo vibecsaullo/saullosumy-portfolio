@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { SITE } from '../data/portfolio';
 
 interface NavbarProps {
@@ -32,10 +32,10 @@ export function Navbar({ variant = 'dark' }: NavbarProps) {
             : 'relative text-[var(--fg)]'
         }`}
       >
-        <div className="max-w-[1344px] mx-auto px-5 h-[92px] flex items-center justify-between">
+        <div className="max-w-[1344px] mx-auto px-5 h-[72px] md:h-[92px] flex items-center justify-between">
           <Link
             to="/"
-            className="nav-link-underline text-[16px] md:text-[18px] font-normal tracking-normal no-underline text-inherit"
+            className="nav-link-underline text-[15px] md:text-[18px] font-normal tracking-normal no-underline text-inherit"
           >
             {SITE.brand}
           </Link>
@@ -64,7 +64,14 @@ export function Navbar({ variant = 'dark' }: NavbarProps) {
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
             className="md:hidden inline-flex items-center justify-center p-2 text-inherit bg-transparent border-0 cursor-pointer"
           >
-            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {open ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <span className="flex flex-col gap-[6px] w-6" aria-hidden="true">
+                <span className="block w-full h-[1.5px] bg-current" />
+                <span className="block w-full h-[1.5px] bg-current" />
+              </span>
+            )}
           </button>
         </div>
       </header>

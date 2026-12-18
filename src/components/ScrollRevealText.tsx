@@ -45,8 +45,8 @@ export function ScrollRevealText({
   return (
     <div ref={containerRef} className={`w-full ${className}`}>
       <p
-        className={`m-0 text-left font-display text-[32px] sm:text-[48px] lg:text-[72px] font-semibold leading-[1.06] lg:leading-[74px] tracking-[-0.04em] text-[var(--fg)] ${
-          indent ? 'lg:indent-[240px] xl:indent-[320px]' : ''
+        className={`m-0 text-left font-display text-[30px] sm:text-[48px] lg:text-[72px] font-semibold leading-[1.1] sm:leading-[1.06] lg:leading-[74px] tracking-[-0.04em] text-[var(--fg)] ${
+          indent ? 'indent-[48px] sm:indent-[110px] lg:indent-[240px] xl:indent-[320px]' : ''
         }`}
       >
         {chars.map((char, idx) => (

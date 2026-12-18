@@ -13,18 +13,18 @@ export function Footer() {
 
   return (
     <div
-      className="relative min-h-[620px] md:h-screen md:min-h-[680px]"
+      className="relative h-[100svh] min-h-[680px] md:h-screen"
       style={{ clipPath: 'polygon(0% 0, 100% 0%, 100% 100%, 0 100%)' }}
     >
-      <footer className="relative md:fixed md:bottom-0 md:left-0 md:right-0 w-full min-h-[620px] md:h-screen md:min-h-[680px] bg-[#e3e3e3] overflow-hidden flex flex-col justify-center">
-        {/* Full-bleed background portrait (same crisp style as Hero) */}
+      <footer className="relative md:fixed md:bottom-0 md:left-0 md:right-0 w-full h-[100svh] min-h-[680px] md:h-screen bg-[#e3e3e3] overflow-hidden flex flex-col justify-center">
+        {/* Full-bleed background portrait (framed cleanly on mobile & desktop) */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
             src={SITE.footerImage}
             alt="Retrato de Saullo"
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-[35%_center] md:object-center"
           />
         </div>
 
@@ -33,7 +33,7 @@ export function Footer() {
           type="button"
           onClick={handleBackToTop}
           aria-label="Voltar ao topo"
-          className="absolute top-6 right-5 z-20 w-12 h-12 rounded-full bg-white text-[#151414] flex items-center justify-center border-0 shadow-sm cursor-pointer transition-transform duration-300 hover:scale-110 hover:bg-[var(--accent)] hover:text-white"
+          className="absolute top-6 right-5 z-20 w-11 h-11 md:w-12 md:h-12 rounded-full bg-white text-[#151414] flex items-center justify-center border-0 shadow-sm cursor-pointer transition-transform duration-300 hover:scale-110 hover:bg-[var(--accent)] hover:text-white"
         >
           <ArrowUp className="w-5 h-5" />
         </button>
@@ -48,8 +48,8 @@ export function Footer() {
         </div>
 
         {/* Bottom-Left Contact Details + Horizontal Socials Row */}
-        <div className="absolute bottom-8 md:bottom-10 left-5 z-20 flex flex-col gap-8 md:gap-12 mix-blend-exclusion">
-          <div className="flex flex-col gap-2 text-[15px] md:text-[17px] leading-[1.45] text-white">
+        <div className="absolute bottom-7 md:bottom-10 left-5 right-5 md:right-auto z-20 flex flex-col gap-7 md:gap-12 mix-blend-exclusion">
+          <div className="flex flex-col gap-1.5 md:gap-2 text-[14px] md:text-[17px] leading-[1.45] text-white">
             <p className="m-0">
               <strong className="font-semibold">Escritório: </strong>
               <span>{SITE.office}</span>
