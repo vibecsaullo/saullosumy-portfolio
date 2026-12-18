@@ -123,16 +123,16 @@ export function AboutPage() {
         <section className="w-full pb-24 md:pb-32">
           <SectionHeader title="Fatos" />
 
-          <div className="max-w-[1440px] mx-auto px-5 pt-12 md:pt-20">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              <div className="lg:col-span-4 lg:sticky lg:top-28 flex justify-start">
+          <div className="max-w-[1600px] mx-auto px-5 pt-12 md:pt-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+              <div className="hidden lg:flex lg:col-span-5 lg:sticky lg:top-24 justify-start pr-4">
                 <RollingNumeral
                   items={FACTS.map((f) => f.number)}
                   activeIndex={activeFactIdx}
                 />
               </div>
 
-              <div className="lg:col-span-8 flex flex-col gap-24 md:gap-36">
+              <div className="lg:col-span-7 flex flex-col gap-24 md:gap-36">
                 {FACTS.map((fact, idx) => (
                   <div
                     key={fact.title}

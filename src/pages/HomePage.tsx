@@ -208,10 +208,10 @@ export function HomePage() {
       <section className="w-full bg-[var(--bg)] pb-24 md:pb-36">
         <SectionHeader title="Serviços" />
 
-        <div className="max-w-[1440px] mx-auto px-5 pt-12 md:pt-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Sticky Giant Outlined Counter */}
-            <div className="lg:col-span-4 lg:sticky lg:top-28 flex justify-start">
+        <div className="max-w-[1600px] mx-auto px-5 pt-12 md:pt-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Sticky Giant Outlined Counter (matches original full-column SVG scale) */}
+            <div className="hidden lg:flex lg:col-span-5 lg:sticky lg:top-24 justify-start pr-4">
               <RollingNumeral
                 items={SERVICES.map((s) => s.number)}
                 activeIndex={activeServiceIdx}
@@ -219,7 +219,7 @@ export function HomePage() {
             </div>
 
             {/* Right Column: 4 Service Categories */}
-            <div className="lg:col-span-8 flex flex-col gap-32 md:gap-48 lg:gap-56">
+            <div className="lg:col-span-7 flex flex-col gap-32 md:gap-48 lg:gap-56">
               {SERVICES.map((service, idx) => (
                 <div
                   key={service.id}
