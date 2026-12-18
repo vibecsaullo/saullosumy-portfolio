@@ -12,15 +12,16 @@ import { Footer } from '../components/Footer';
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const project = PROJECTS.find((p) => p.slug === slug);
-  const heroScrollRef = useRef<HTMLDivElement | null>(null);
+  const overviewRef = useRef<HTMLDivElement | null>(null);
 
   const { scrollYProgress } = useScroll({
-    target: heroScrollRef,
-    offset: ['start start', 'end start'],
+    target: overviewRef,
+    offset: ['start 95%', 'start 30%'],
   });
 
-  const bgOpacity = useTransform(scrollYProgress, [0, 0.38], [1, 0.2]);
-  const bgScale = useTransform(scrollYProgress, [0, 0.5], [1, 1.06]);
+  const bgOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.18]);
+  const scrimOpacity = useTransform(scrollYProgress, [0, 1], [0, 0.72]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
 
   if (!project) {
     return (
@@ -43,7 +44,7 @@ export function ProjectDetailPage() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       {/* 1. FULL-BLEED STICKY HERO + SCROLL-REVEAL OVERVIEW OVER DARKENED COVER */}
-      <div ref={heroScrollRef} className="relative bg-[#121111] text-white">
+      <div className="relative bg-[#121111] text-white">
         {/* Sticky Full-Bleed Cover Image */}
         <div
           data-cursor="Rolar"
@@ -61,10 +62,20 @@ export function ProjectDetailPage() {
             style={{ opacity: bgOpacity, scale: bgScale }}
             className="w-full h-full object-cover object-center will-change-transform"
           />
+
+          <motion.div
+            aria-hidden="true"
+            style={{ opacity: scrimOpacity }}
+            className="absolute inset-0 bg-[#121111] pointer-events-none"
+          />
         </div>
 
         {/* Gliding Title + // Visão Geral Over Darkened Sticky Image */}
-        <div className="relative z-10 max-w-[1600px] mx-auto px-5 pt-24 pb-32 md:pt-36 md:pb-44 -mt-[18svh]">
+        <div
+          ref={overviewRef}
+          className="relative z-10 w-full bg-gradient-to-b from-transparent via-[#121111]/60 to-[#121111] -mt-[12svh]"
+        >
+          <div className="max-w-[1600px] mx-auto px-5 pt-24 pb-32 md:pt-36 md:pb-44">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <Reveal className="lg:col-span-6 flex flex-col gap-5">
               <h1 className="m-0 text-[48px] sm:text-[68px] lg:text-[96px] font-semibold leading-[0.95] tracking-[-0.04em] text-white">
@@ -96,6 +107,7 @@ export function ProjectDetailPage() {
                 {project.description}
               </p>
             </Reveal>
+          </div>
           </div>
         </div>
       </div>
