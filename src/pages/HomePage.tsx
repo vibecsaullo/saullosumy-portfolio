@@ -268,15 +268,15 @@ export function HomePage() {
       {/* 4. FEATURED PROJECTS (DARK SECTION) */}
       <section
         id="projetos"
-        className="w-full bg-[var(--bg-dark)] text-white pb-16 md:pb-24"
+        className="w-full bg-[var(--bg-dark)] text-white pb-10 md:pb-16"
       >
         <SectionHeader title="Projetos" dark />
 
-        <div className="max-w-[1600px] mx-auto px-5 pt-8 md:pt-12 flex flex-col gap-10 lg:gap-0">
+        <div className="max-w-[1600px] mx-auto px-5 pt-6 md:pt-8 flex flex-col gap-10 lg:gap-0">
           {featuredProjects.map((project, idx) => (
             <div
               key={project.slug}
-              className="lg:sticky lg:top-0 lg:min-h-screen flex items-center py-3 lg:py-8 bg-[var(--bg-dark)]"
+              className="lg:sticky lg:top-0 lg:h-screen lg:overflow-hidden flex items-center py-3 lg:py-8 bg-[var(--bg-dark)]"
               style={{ zIndex: idx + 1 }}
             >
               <ProjectCard project={project} variant="large" darkSurface />
