@@ -19,6 +19,7 @@ export function ProjectCard({ project, variant = 'large' }: ProjectCardProps) {
             src={project.coverImage}
             alt={project.title}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           />
         </div>
@@ -46,6 +47,7 @@ export function ProjectCard({ project, variant = 'large' }: ProjectCardProps) {
             src={project.coverImage}
             alt={project.title}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         </div>

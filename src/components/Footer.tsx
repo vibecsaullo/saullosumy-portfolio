@@ -22,6 +22,8 @@ export function Footer() {
           <img
             src={SITE.footerImage}
             alt="Retrato de Saullo"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-center opacity-80"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/50" />

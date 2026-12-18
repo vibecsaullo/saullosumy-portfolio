@@ -84,6 +84,8 @@ export function HomePage() {
           <img
             src={SITE.heroImage}
             alt="Saullo — Diretor de Arte e Web Designer"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center"
           />
         </div>
@@ -313,6 +315,8 @@ export function HomePage() {
                     <img
                       src={t.avatar}
                       alt={t.author}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover rounded-full"
                     />
                   </button>

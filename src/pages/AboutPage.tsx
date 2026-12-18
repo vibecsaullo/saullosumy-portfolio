@@ -51,6 +51,8 @@ export function AboutPage() {
                 <img
                   src={SITE.aboutImage}
                   alt="Saullo em estúdio"
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-auto object-cover block"
                 />
               </div>

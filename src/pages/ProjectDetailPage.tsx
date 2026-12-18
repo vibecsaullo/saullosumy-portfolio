@@ -43,6 +43,8 @@ export function ProjectDetailPage() {
             <img
               src={project.coverImage}
               alt={project.title}
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
@@ -95,6 +97,7 @@ export function ProjectDetailPage() {
                 src={imgUrl}
                 alt={`${project.title} — imagem ${idx + 1}`}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-auto max-h-[85vh] object-cover block"
               />
             </Reveal>
