@@ -351,9 +351,9 @@ export function HomePage() {
             </Reveal>
           </div>
 
-          {/* Vertical Avatar Stack Pinned on Right Edge */}
+          {/* Vertical Avatar Stack Aligned Vertically with Quote Text */}
           <div
-            className="flex flex-row lg:flex-col items-center gap-3 lg:absolute lg:right-5 lg:bottom-8"
+            className="flex flex-row lg:flex-col items-center gap-3 lg:absolute lg:right-5 lg:top-1/2 lg:-translate-y-1/2"
             role="tablist"
             aria-label="Depoimentos de clientes"
           >
