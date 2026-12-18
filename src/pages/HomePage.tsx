@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion';
 import { INTRO, PROJECTS, SERVICES, SITE, TESTIMONIALS } from '../data/portfolio';
 import { Navbar } from '../components/Navbar';
 import { InfiniteMarquee } from '../components/InfiniteMarquee';
@@ -41,6 +48,7 @@ function HighlightChar({
 }
 
 export function HomePage() {
+  const prefersReducedMotion = useReducedMotion();
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const serviceRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -84,10 +92,34 @@ export function HomePage() {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       {/* 1. HERO (100vh) */}
       <section className="relative w-full h-screen min-h-[680px] bg-[var(--bg-dark)] overflow-hidden flex flex-col justify-center">
-        <Navbar variant="light" />
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.92, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute top-0 left-0 right-0 z-40 mix-blend-exclusion"
+        >
+          <Navbar variant="light" />
+        </motion.div>
 
-        {/* Background Hero Image */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
+        {/* Background Hero Image: Zoom-out -> tactile "settle" landing */}
+        <motion.div
+          initial={
+            prefersReducedMotion
+              ? false
+              : { scale: 1.28, opacity: 0.25 }
+          }
+          animate={
+            prefersReducedMotion
+              ? { scale: 1, opacity: 1 }
+              : { scale: [1.28, 0.985, 1], opacity: [0.25, 1, 1] }
+          }
+          transition={{
+            duration: 1.05,
+            times: [0, 0.78, 1],
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="absolute inset-0 z-0 pointer-events-none will-change-transform"
+        >
           <img
             src={SITE.heroImage}
             alt="Saullo — Diretor de Arte e Web Designer"
@@ -95,19 +127,29 @@ export function HomePage() {
             decoding="async"
             className="w-full h-full object-cover object-center"
           />
-        </div>
+        </motion.div>
 
         {/* Giant Continuous Marquee with Exclusion Blend */}
-        <div className="relative z-10 w-full pointer-events-none mix-blend-exclusion">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 48 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.78, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 w-full pointer-events-none mix-blend-exclusion"
+        >
           <InfiniteMarquee
             text={SITE.marqueeName}
             durationSeconds={42}
             className="text-marquee text-white"
           />
-        </div>
+        </motion.div>
 
         {/* Bottom-left Social Links */}
-        <div className="absolute bottom-8 md:bottom-12 left-5 z-20 flex flex-col gap-3 mix-blend-exclusion">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 1.02, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute bottom-8 md:bottom-12 left-5 z-20 flex flex-col gap-3 mix-blend-exclusion"
+        >
           {SITE.socials.map((s) => (
             <a
               key={s.label}
@@ -120,17 +162,25 @@ export function HomePage() {
               <span>{s.label}</span>
             </a>
           ))}
-        </div>
+        </motion.div>
 
         {/* Bottom-right Roles */}
         <div className="absolute bottom-8 md:bottom-12 right-5 md:right-7 z-20 flex flex-col items-end text-right mix-blend-exclusion">
-          {SITE.roles.map((role) => (
-            <h2
-              key={role}
-              className="m-0 text-[28px] sm:text-[40px] lg:text-[64px] font-semibold leading-[1.02] tracking-[-0.033em] text-white"
-            >
-              {role}
-            </h2>
+          {SITE.roles.map((role, idx) => (
+            <div key={role} className="overflow-hidden">
+              <motion.h2
+                initial={prefersReducedMotion ? false : { y: '110%', opacity: 0 }}
+                animate={{ y: '0%', opacity: 1 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 1.06 + idx * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="m-0 text-[28px] sm:text-[40px] lg:text-[64px] font-semibold leading-[1.02] tracking-[-0.033em] text-white"
+              >
+                {role}
+              </motion.h2>
+            </div>
           ))}
         </div>
       </section>

@@ -28,7 +28,7 @@ export function Navbar({ variant = 'dark' }: NavbarProps) {
       <header
         className={`w-full z-40 ${
           isLight
-            ? 'absolute top-0 left-0 right-0 text-white mix-blend-exclusion'
+            ? 'absolute top-0 left-0 right-0 text-white'
             : 'relative text-[var(--fg)]'
         }`}
       >
