@@ -6,30 +6,34 @@ import { PillButton } from '../components/PillButton';
 import { SectionHeader } from '../components/SectionHeader';
 import { TrustLogos } from '../components/TrustLogos';
 import { Reveal } from '../components/Reveal';
+import { RollingNumeral } from '../components/RollingNumeral';
 import { Footer } from '../components/Footer';
 
 export function AboutPage() {
-  const [activeFact, setActiveFact] = useState(FACTS[0].number);
+  const [activeFactIdx, setActiveFactIdx] = useState(0);
   const factRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const num = entry.target.getAttribute('data-fact-num');
-            if (num) setActiveFact(num);
-          }
+    const updateActive = () => {
+      const triggerY = window.innerHeight * 0.48;
+      let current = 0;
+      factRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = idx;
         }
-      },
-      { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 },
-    );
+      });
+      setActiveFactIdx(current);
+    };
 
-    factRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
   }, []);
 
   return (
@@ -122,7 +126,10 @@ export function AboutPage() {
           <div className="max-w-[1440px] mx-auto px-5 pt-12 md:pt-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               <div className="lg:col-span-4 lg:sticky lg:top-28 flex justify-start">
-                <div className="text-stroke-numeral select-none">{activeFact}</div>
+                <RollingNumeral
+                  items={FACTS.map((f) => f.number)}
+                  activeIndex={activeFactIdx}
+                />
               </div>
 
               <div className="lg:col-span-8 flex flex-col gap-24 md:gap-36">

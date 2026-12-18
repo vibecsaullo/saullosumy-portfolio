@@ -12,6 +12,7 @@ import { TrustLogos } from '../components/TrustLogos';
 import { SocialIcon } from '../components/SocialIcon';
 import { Reveal } from '../components/Reveal';
 import { ScrollRevealText } from '../components/ScrollRevealText';
+import { RollingNumeral } from '../components/RollingNumeral';
 import { Footer } from '../components/Footer';
 
 function HighlightChar({
@@ -37,7 +38,7 @@ function HighlightChar({
 }
 
 export function HomePage() {
-  const [activeServiceNum, setActiveServiceNum] = useState(SERVICES[0].number);
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const serviceRefs = useRef<(HTMLDivElement | null)[]>([]);
   const quoteContainerRef = useRef<HTMLDivElement | null>(null);
@@ -48,23 +49,26 @@ export function HomePage() {
   });
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const num = entry.target.getAttribute('data-service-num');
-            if (num) setActiveServiceNum(num);
-          }
+    const updateActive = () => {
+      const triggerY = window.innerHeight * 0.48;
+      let current = 0;
+      serviceRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = idx;
         }
-      },
-      { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 },
-    );
+      });
+      setActiveServiceIdx(current);
+    };
 
-    serviceRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
   }, []);
 
   const featuredProjects = PROJECTS.filter((p) => p.featured);
@@ -153,12 +157,10 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Sticky Giant Outlined Counter */}
             <div className="lg:col-span-4 lg:sticky lg:top-28 flex justify-start">
-              <div
-                aria-live="polite"
-                className="text-stroke-numeral select-none transition-all duration-300"
-              >
-                {activeServiceNum}
-              </div>
+              <RollingNumeral
+                items={SERVICES.map((s) => s.number)}
+                activeIndex={activeServiceIdx}
+              />
             </div>
 
             {/* Right Column: 4 Service Categories */}
