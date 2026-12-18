@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { SITE } from '../data/portfolio';
 
@@ -20,6 +22,15 @@ export function Navbar({ variant = 'dark' }: NavbarProps) {
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
 
   const isLight = variant === 'light';
 
@@ -62,10 +73,11 @@ export function Navbar({ variant = 'dark' }: NavbarProps) {
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-            className="md:hidden inline-flex items-center justify-center p-2 text-inherit bg-transparent border-0 cursor-pointer"
+            aria-expanded={open}
+            className="md:hidden inline-flex items-center justify-center p-2 -mr-2 text-inherit bg-transparent border-0 cursor-pointer"
           >
             {open ? (
-              <X className="w-6 h-6" />
+              <X className="w-6 h-6 stroke-[1.5]" />
             ) : (
               <span className="flex flex-col gap-[6px] w-6" aria-hidden="true">
                 <span className="block w-full h-[1.5px] bg-current" />
@@ -76,50 +88,78 @@ export function Navbar({ variant = 'dark' }: NavbarProps) {
         </div>
       </header>
 
-      {open && (
-        <div className="fixed inset-0 z-50 bg-[var(--bg-dark)] text-white flex flex-col justify-between p-6 md:hidden">
-          <div className="flex items-center justify-between h-[60px]">
-            <Link
-              to="/"
-              onClick={() => setOpen(false)}
-              className="text-[18px] font-normal text-white no-underline"
-            >
-              {SITE.brand}
-            </Link>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Fechar menu"
-              className="p-2 text-white bg-transparent border-0 cursor-pointer"
-            >
-              <X className="w-6 h-6" />
-            </button>
-          </div>
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <>
+                <motion.div
+                  key="mobile-menu-backdrop"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  onClick={() => setOpen(false)}
+                  className="fixed inset-0 z-[99] bg-black/25 md:hidden"
+                  aria-hidden="true"
+                />
+                <motion.div
+                  key="mobile-menu-panel"
+                  initial={{ y: '-100%' }}
+                  animate={{ y: 0 }}
+                  exit={{ y: '-100%' }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  className="fixed top-0 left-0 right-0 z-[100] bg-[#121111] text-white md:hidden shadow-2xl"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Menu de navegação"
+                >
+                  <div className="px-5 h-[72px] flex items-center justify-between">
+                    <Link
+                      to="/"
+                      onClick={() => setOpen(false)}
+                      className="text-[16px] font-medium tracking-[-0.01em] text-white no-underline"
+                    >
+                      {SITE.brand}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setOpen(false)}
+                      aria-label="Fechar menu"
+                      className="inline-flex items-center justify-center p-2 -mr-2 text-white bg-transparent border-0 cursor-pointer"
+                    >
+                      <X className="w-6 h-6 stroke-[1.5]" />
+                    </button>
+                  </div>
 
-          <nav className="flex flex-col gap-6" aria-label="Menu mobile">
-            {NAV_LINKS.map((item, idx) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
-                className="flex items-baseline justify-between border-b border-[var(--border-dark)] pb-4 text-[36px] font-semibold tracking-tight text-white no-underline hover:text-[var(--accent)] transition-colors"
-              >
-                <span>{item.label}</span>
-                <span className="font-mono-dm text-[16px] text-[var(--accent)]">
-                  0{idx + 1}
-                </span>
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex flex-col gap-2 text-[14px] text-[var(--muted-inverse)]">
-            <a href={`mailto:${SITE.email}`} className="text-white no-underline">
-              {SITE.email}
-            </a>
-            <span>{SITE.office}</span>
-          </div>
-        </div>
-      )}
+                  <nav
+                    className="px-5 pt-4 pb-8 flex flex-col gap-6"
+                    aria-label="Menu mobile"
+                  >
+                    {NAV_LINKS.map((item) => {
+                      const active =
+                        pathname === item.to ||
+                        (item.to === '/projects' && pathname.startsWith('/projects/'));
+                      return (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          onClick={() => setOpen(false)}
+                          className={`text-[17px] font-normal tracking-[-0.01em] no-underline transition-colors ${
+                            active ? 'text-[var(--accent)]' : 'text-white hover:text-[var(--accent)]'
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      );
+                    })}
+                  </nav>
+                </motion.div>
+              </>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </>
   );
 }
